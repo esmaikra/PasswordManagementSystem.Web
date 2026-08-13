@@ -1,0 +1,159 @@
+﻿@using PasswordManagementSystem.Web.Models
+
+@{
+    ViewData["Title"] = "Firma Yetkileri";
+
+    var user = ViewBag.User as User;
+    var companies = ViewBag.Companies as List<Company>;
+    var assignedCompanyIds = ViewBag.AssignedCompanyIds as List<int>;
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">
+                Firma Yetkileri
+            </h2>
+
+            <p class="text-muted mb-0">
+                Kullanıcının erişebileceği firmaları belirleyin.
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Kullanıcılara Dön
+        </a>
+    </div>
+
+    @if (user != null)
+    {
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Kullanıcı
+                        </div>
+
+                        <h5 class="fw-bold mb-0">
+                            @user.FullName
+                        </h5>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Rol
+                        </div>
+
+                        <h5 class="fw-bold mb-0">
+                            @user.Role?.Name
+                        </h5>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                Bağlı Olduğu Firmalar
+            </h5>
+
+            <small class="text-muted">
+                Kullanıcının erişmesine izin verilen firmaları seçin.
+            </small>
+        </div>
+
+        <div class="card-body">
+
+            @if (companies != null && companies.Any())
+            {
+                <form asp-action="AssignCompanies" method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="id" value="@user?.Id" />
+
+                    <div class="row">
+
+                        @foreach (var company in companies)
+                        {
+                            var isChecked =
+                                assignedCompanyIds != null &&
+                                assignedCompanyIds.Contains(company.Id);
+
+                            <div class="col-md-6 col-lg-4 mb-3">
+
+                                <div class="form-check border rounded p-3">
+
+                                    <input
+                                        class="form-check-input ms-0 me-2"
+                                        type="checkbox"
+                                        name="companyIds"
+                                        value="@company.Id"
+                                        id="company_@company.Id"
+                                        @(isChecked ? "checked" : "") />
+
+                                    <label
+                                        class="form-check-label fw-semibold"
+                                        for="company_@company.Id">
+
+                                        @company.Name
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-end gap-2">
+
+                        <a
+                            asp-action="Index"
+                            class="btn btn-outline-secondary">
+
+                            İptal
+
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary">
+
+                            <i class="bi bi-check-lg"></i>
+                            Yetkileri Kaydet
+
+                        </button>
+
+                    </div>
+
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-warning mb-0">
+                    <i class="bi bi-exclamation-triangle"></i>
+
+                    Sistemde henüz kayıtlı bir firma bulunmuyor.
+                    Önce bir firma oluşturmalısınız.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

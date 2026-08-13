@@ -1,0 +1,47 @@
+﻿@model PasswordManagementSystem.Web.Models.PasswordEntry
+
+@{
+    ViewData["Title"] = "Şifre Detayı";
+}
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        <h3>Şifre Detayı</h3>
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            <strong>Firma:</strong>
+            @Model.Company.Name
+        </p>
+
+        <p>
+            <strong>Platform:</strong>
+            @Model.PlatformName
+        </p>
+
+        <p>
+            <strong>Kullanıcı Adı:</strong>
+            @Model.Username
+        </p>
+
+        <p>
+            <strong>Şifre:</strong>
+            @Model.Password
+        </p>
+
+        <p>
+            <strong>URL:</strong>
+            @Model.Url
+        </p>
+
+        <p>
+            <strong>Açıklama:</strong>
+            @Model.Description
+        </p>
+
+    </div>
+
+</div>

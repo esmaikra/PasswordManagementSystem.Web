@@ -1,0 +1,221 @@
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Şifre Yönetim Sistemi</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+</head>
+
+<body>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+
+        <div class="d-flex">
+
+            <!-- Sidebar -->
+            <div class="sidebar bg-dark text-white p-3">
+
+                <h4 class="text-center mb-4">
+                    <i class="bi bi-shield-lock"></i>
+                    Şifre Yönetimi
+                </h4>
+
+
+                <ul class="nav flex-column">
+
+
+                    <!-- Dashboard -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white"
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                            <i class="bi bi-speedometer2"></i>
+                            Dashboard
+
+                        </a>
+                    </li>
+
+
+                    <!-- Companies -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white"
+                               asp-controller="Company"
+                               asp-action="Index">
+
+                            <i class="bi bi-building"></i>
+
+                            @if (User.IsInRole("SuperAdmin"))
+                            {
+                                <span>Şirketler</span>
+                            }
+                            else
+                            {
+                                <span>Şirketlerim</span>
+                            }
+
+                        </a>
+                    </li>
+
+
+                    <!-- Users - Only SuperAdmin -->
+                    @if (User.IsInRole("SuperAdmin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-white"
+                                   asp-controller="User"
+                                   asp-action="Index">
+
+                                <i class="bi bi-people"></i>
+                                Kullanıcılar
+
+                            </a>
+                        </li>
+                    }
+
+
+                    <!-- Passwords -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white"
+                               asp-controller="PasswordEntry"
+                               asp-action="Index">
+
+                            <i class="bi bi-key"></i>
+
+                            @if (User.IsInRole("SuperAdmin"))
+                            {
+                                <span>Şifreler</span>
+                            }
+                            else
+                            {
+                                <span>Şifrelerim</span>
+                            }
+
+                        </a>
+                    </li>
+
+
+                    <!-- Logs - Only SuperAdmin -->
+                    @if (User.IsInRole("SuperAdmin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-white"
+                                   asp-controller="Log"
+                                   asp-action="Index">
+
+                                <i class="bi bi-clipboard-data"></i>
+                                Loglar
+
+                            </a>
+                        </li>
+                    }
+
+
+                </ul>
+
+
+                <div class="sidebar-footer">
+
+                    <hr />
+
+                    <div>
+                        <i class="bi bi-person-circle"></i>
+                        @User.Identity?.Name
+                    </div>
+
+
+                    <!-- Role -->
+                    <div class="mt-2">
+
+                        <small class="text-white-50">
+
+                            @if (User.IsInRole("SuperAdmin"))
+                            {
+                                <i class="bi bi-shield-fill-check"></i>
+                                <span>SuperAdmin</span>
+                            }
+                            else if (User.IsInRole("Supervisor"))
+                            {
+                                <i class="bi bi-person-badge"></i>
+                                <span>Supervisor</span>
+                            }
+                            else if (User.IsInRole("TechnicalStaff"))
+                            {
+                                <i class="bi bi-person-gear"></i>
+                                <span>TechnicalStaff</span>
+                            }
+
+                        </small>
+
+                    </div>
+
+
+                    <form asp-controller="Account"
+                          asp-action="Logout"
+                          method="post">
+
+                        <button class="btn btn-outline-light btn-sm mt-3 w-100">
+
+                            <i class="bi bi-box-arrow-right"></i>
+                            Çıkış
+
+                        </button>
+
+                    </form>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Content -->
+
+            <div class="content flex-grow-1">
+
+
+                <main class="p-4">
+
+                    @RenderBody()
+
+                </main>
+
+
+            </div>
+
+
+        </div>
+
+
+    }
+    else
+    {
+
+        @RenderBody()
+
+    }
+
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+</body>
+</html>
+

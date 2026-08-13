@@ -1,0 +1,137 @@
+﻿
+@model IEnumerable<PasswordManagementSystem.Web.Models.PasswordEntry>
+
+@{
+    ViewData["Title"] = "Şifre Kayıtları";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Şifre Kayıtları</h2>
+
+    @if (User.IsInRole("SuperAdmin") || User.IsInRole("Supervisor"))
+    {
+        <a asp-controller="PasswordEntry"
+               asp-action="Create"
+               class="btn btn-primary">
+
+            <i class="bi bi-plus-circle"></i>
+            Yeni Şifre Ekle
+
+        </a>
+    }
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Firma</th>
+                    <th>Platform</th>
+                    <th>Kullanıcı Adı</th>
+                    <th>URL</th>
+                    <th>Oluşturulma</th>
+                    <th>İşlemler</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>
+                            @item.Company.Name
+                        </td>
+
+                        <td>
+                            @item.PlatformName
+                        </td>
+
+                        <td>
+                            @item.Username
+                        </td>
+
+                        <td>
+                            @item.Url
+                        </td>
+
+                        <td>
+                            @item.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                        </td>
+
+                        <td>
+
+                            <!-- Detay -->
+                            <a asp-action="Details"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-outline-info">
+
+                                <i class="bi bi-eye"></i>
+                                Detay
+
+                            </a>
+
+
+                            <!-- SuperAdmin + Supervisor -->
+                            @if (User.IsInRole("SuperAdmin") || User.IsInRole("Supervisor"))
+                            {
+                                <a asp-action="Edit"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-outline-primary">
+
+                                    <i class="bi bi-pencil"></i>
+                                    Düzenle
+
+                                </a>
+                            }
+
+
+                            <!-- Sadece SuperAdmin -->
+                            @if (User.IsInRole("SuperAdmin"))
+                            {
+                                <a asp-action="Delete"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-outline-danger">
+
+                                    <i class="bi bi-trash"></i>
+                                    Sil
+
+                                </a>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+
+        @if (!Model.Any())
+        {
+            <p class="text-muted text-center mb-0">
+
+                Henüz kayıtlı şifre bulunmuyor.
+
+            </p>
+        }
+
+    </div>
+
+</div>
+

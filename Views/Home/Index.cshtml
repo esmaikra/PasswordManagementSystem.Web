@@ -1,0 +1,346 @@
+﻿
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var companies = ViewBag.Companies as List<PasswordManagementSystem.Web.Models.Company>
+                   ?? new List<PasswordManagementSystem.Web.Models.Company>();
+}
+
+
+<div class="container-fluid">
+
+    <!-- Başlık Alanı -->
+
+    <div class="mb-5">
+
+        <h2 class="fw-bold">
+            Hoş Geldiniz, @User.Identity?.Name 👋
+        </h2>
+
+        <p class="text-muted">
+            Şifre Yönetim Sistemi kontrol paneli
+        </p>
+
+    </div>
+
+
+    <!-- Yetkili Firmalar -->
+
+    <div class="card mb-5">
+
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">
+
+                <i class="bi bi-building-check"></i>
+
+                @if (User.IsInRole("SuperAdmin"))
+                {
+                    <span>Tüm Firmalar</span>
+                }
+                else
+                {
+                    <span>Yetkili Olduğun Firmalar</span>
+                }
+
+            </h5>
+
+            <hr />
+
+            @if (companies.Any())
+            {
+                <div class="row g-3">
+
+                    @foreach (var company in companies)
+                    {
+                        <div class="col-md-6 col-lg-4 col-xl-3">
+
+                            <div class="border rounded p-3 h-100">
+
+                                <div class="d-flex align-items-center">
+
+                                    <div class="icon-box bg-primary me-3">
+
+                                        <i class="bi bi-building"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <h6 class="fw-bold mb-1">
+                                            @company.Name
+                                        </h6>
+
+                                        <small class="text-muted">
+                                            Yetkili şirket
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-4">
+
+                    <i class="bi bi-building-x fs-1 text-muted"></i>
+
+                    <p class="text-muted mt-2 mb-0">
+                        Henüz atanmış bir şirket bulunmuyor.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- Kartlar -->
+
+    <div class="row g-4">
+
+
+        <!-- Company -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card dashboard-card">
+
+                <div class="card-body text-center">
+
+                    <div class="icon-box bg-primary">
+
+                        <i class="bi bi-building"></i>
+
+                    </div>
+
+                    <h5 class="mt-3">
+                        Şirketler
+                    </h5>
+
+                    <p class="text-muted">
+                        Şirket bilgilerini yönet
+                    </p>
+
+                    @if (User.IsInRole("SuperAdmin"))
+                    {
+                        <a asp-controller="Company"
+                               asp-action="Index"
+                               class="btn btn-primary w-100">
+
+                            Yönet
+
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Company"
+                               asp-action="Index"
+                               class="btn btn-primary w-100">
+
+                            Şirketlerim
+
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Users -->
+        @if (User.IsInRole("SuperAdmin"))
+        {
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card dashboard-card">
+
+                    <div class="card-body text-center">
+
+                        <div class="icon-box bg-success">
+
+                            <i class="bi bi-people"></i>
+
+                        </div>
+
+                        <h5 class="mt-3">
+                            Kullanıcılar
+                        </h5>
+
+                        <p class="text-muted">
+                            Kullanıcı ve rol yönetimi
+                        </p>
+
+                        <a asp-controller="User"
+                               asp-action="Index"
+                               class="btn btn-success w-100">
+
+                            Yönet
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+
+        <!-- Password -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card dashboard-card">
+
+                <div class="card-body text-center">
+
+                    <div class="icon-box bg-warning">
+
+                        <i class="bi bi-key"></i>
+
+                    </div>
+
+                    <h5 class="mt-3">
+                        Şifreler
+                    </h5>
+
+                    <p class="text-muted">
+                        Kayıtlı şifreleri yönet
+                    </p>
+
+                    <a asp-controller="PasswordEntry"
+                           asp-action="Index"
+                           class="btn btn-warning w-100">
+
+                        Yönet
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Logs -->
+        @if (User.IsInRole("SuperAdmin"))
+        {
+            <div class="col-md-6 col-xl-3">
+
+                <div class="card dashboard-card">
+
+                    <div class="card-body text-center">
+
+                        <div class="icon-box bg-secondary">
+
+                            <i class="bi bi-clipboard-data"></i>
+
+                        </div>
+
+                        <h5 class="mt-3">
+                            Loglar
+                        </h5>
+
+                        <p class="text-muted">
+                            Sistem hareketlerini izle
+                        </p>
+
+                        <a asp-controller="Log"
+                               asp-action="Index"
+                               class="btn btn-secondary w-100">
+
+                            Görüntüle
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+
+    </div>
+
+
+    <!-- Bilgi Alanı -->
+
+    <div class="card mt-5">
+
+        <div class="card-body">
+
+            <h5 class="fw-bold">
+
+                <i class="bi bi-shield-check"></i>
+
+                Sistem Durumu
+
+            </h5>
+
+            <hr />
+
+            <div class="row text-center">
+
+
+                <div class="col-md-4">
+
+                    <h3 class="text-success">
+                        Aktif
+                    </h3>
+
+                    <p class="text-muted">
+                        Sistem durumu
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <h3>
+                        Güvenli
+                    </h3>
+
+                    <p class="text-muted">
+                        Yetkilendirme aktif
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <h3>
+                        MVC
+                    </h3>
+
+                    <p class="text-muted">
+                        ASP.NET Core
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+

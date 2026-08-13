@@ -1,0 +1,234 @@
+/* Genel ayarlar */
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+
+/* ==========================
+   SIDEBAR
+   ========================== */
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #111827 !important;
+    position: relative;
+}
+
+
+    .sidebar h4 {
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: white;
+    }
+
+
+    /* Menü linkleri */
+
+    .sidebar .nav-link {
+        color: #d1d5db !important;
+        padding: 12px 15px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+
+        .sidebar .nav-link i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+
+        .sidebar .nav-link:hover {
+            background-color: #2563eb;
+            color: white !important;
+            transform: translateX(5px);
+        }
+
+
+        /* Aktif görünüm */
+
+        .sidebar .nav-link.active {
+            background-color: #2563eb;
+            color: white !important;
+        }
+
+
+/* ==========================
+   İÇERİK ALANI
+   ========================== */
+
+.content {
+    background-color: #f3f4f6;
+    min-height: 100vh;
+}
+
+
+main {
+    padding: 30px;
+}
+
+
+/* ==========================
+   KART TASARIMLARI
+   ========================== */
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+
+    .card:hover {
+        transform: translateY(-3px);
+        transition: 0.3s;
+    }
+
+
+/* ==========================
+   TABLOLAR
+   ========================== */
+
+.table {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+    .table thead {
+        background-color: #111827;
+        color: white;
+    }
+
+
+    .table th {
+        padding: 15px;
+    }
+
+
+    .table td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+
+/* ==========================
+   BUTONLAR
+   ========================== */
+
+.btn {
+    border-radius: 8px;
+}
+
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+
+.btn-danger {
+    border-radius: 8px;
+}
+
+
+/* ==========================
+   FORM TASARIMLARI
+   ========================== */
+
+.form-control {
+    border-radius: 10px;
+    padding: 10px;
+}
+
+
+    .form-control:focus {
+        box-shadow: 0 0 0 0.2rem rgba(37,99,235,.25);
+    }
+
+
+/* ==========================
+   KULLANICI ALANI
+   ========================== */
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 20px;
+    left: 15px;
+    right: 15px;
+}
+
+
+    .sidebar-footer hr {
+        border-color: rgba(255,255,255,0.2);
+    }
+
+
+/* ==========================
+   FOOTER
+   ========================== */
+
+.footer {
+    display: none;
+}
+
+
+/* ==========================
+   RESPONSIVE
+   ========================== */
+
+@media(max-width:768px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+
+    main {
+        padding: 15px;
+    }
+}
+.dashboard-card {
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+
+    .dashboard-card:hover {
+        transform: translateY(-8px);
+    }
+
+
+.icon-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    color: white;
+    font-size: 35px;
+}
